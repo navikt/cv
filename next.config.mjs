@@ -2,6 +2,7 @@
 const nextConfig = {
     basePath: "/min-cv",
     output: "standalone",
+    serverExternalPackages: ["pdfmake"],
     webpack: (config, options) => {
         config.resolve.fallback = { ...config.resolve.fallback, fs: false };
         config.module.rules.push(
