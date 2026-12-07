@@ -100,8 +100,8 @@ export default function Hjemmelstekst() {
 
             <BodyLong spacing>
                 Hvis Nav har sendt CV-en din til en arbeidsgiver, kan arbeidsgiveren se CV-opplysningene dine i inntil
-                seks måneder. Hvis du slutter å være under oppfølging av Nav før det har gått 6 måneder blir CV-en din
-                hos arbeidsgiver automatisk slettet.
+                90 dager. Hvis du slutter å være under oppfølging av Nav før det har gått 90 dager blir CV-en din hos
+                arbeidsgiver automatisk slettet.
             </BodyLong>
 
             <Heading size="large" spacing level="2">
@@ -172,7 +172,7 @@ export default function Hjemmelstekst() {
                 Dersom Nav-medarbeidere finner en relevant stilling for deg, kan de spørre deg om de kan dele din CV med
                 denne arbeidsgiveren. Personopplysningene deles ikke med arbeidsgiveren før du godtar dette, og du kan
                 kontakte Nav når som helst for å be om at opplysningene ikke lenger deles med arbeidsgiveren. CV gjøres
-                utilgjengelig for arbeidsgiver 6 måneder etter at CV deles med arbeidsgiveren.
+                utilgjengelig for arbeidsgiver 90 dager etter at CV deles med arbeidsgiveren.
             </BodyLong>
 
             <Heading size="large" spacing level="2">
