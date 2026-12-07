@@ -17,7 +17,7 @@ For lokal kjøring vil dekoratøren kun være til pynt. Vi bruker wonderwall lok
 
 ## pnpm, ikke npm
 
-Prosjektet bruker **pnpm** (ikke npm/yarn) og er låst til `pnpm@10.28.0` via `packageManager` i `package.json`.
+Prosjektet bruker **pnpm** (ikke npm/yarn) og er låst til `pnpm@12.26.0` via `packageManager` i `package.json`.
 
 ### Sett opp pnpm (første gang per maskin)
 
@@ -27,11 +27,11 @@ Dette trenger du normalt bare å gjøre én gang per Node-versjon:
 npm install -g corepack@latest
 corepack enable pnpm
 
-# Sjekk at pnpm-versjonen matcher packageManager i package.json (pnpm@10.28.0)
+# Sjekk at pnpm-versjonen matcher packageManager i package.json (pnpm@12.26.0)
 pnpm -v
 
 # Hvis versjonen ikke stemmer, kan du bruke:
-corepack use pnpm@10.28.0
+corepack use pnpm@12.26.0
 ```
 
 Heretter bruker du `pnpm` i stedet for `npm` eller `yarn`, feks `pnpm install` eller `pnpm run dev`.
