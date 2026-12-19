@@ -14,7 +14,18 @@ import { logger } from "@navikt/next-logger";
 
 if (pdfFonts.pdfMake !== undefined) pdfMake.vfs = pdfFonts.pdfMake.vfs;
 
-export function lastNedCvPdf(cv, personalia) {
+export async function lastNedCvPdf(cv, personalia) {
+    try {
+        const { pdfDokument, filnavn } = byggCvPdf(cv, personalia);
+        await pdfMake.createPdf(pdfDokument).download(filnavn);
+        return true;
+    } catch {
+        logger.error("Kunne ikke starte CV-nedlastingen");
+        return false;
+    }
+}
+
+function byggCvPdf(cv, personalia) {
     const {
         sammendrag,
         arbeidserfaring,
@@ -617,9 +628,5 @@ export function lastNedCvPdf(cv, personalia) {
         },
     };
 
-    try {
-        pdfMake.createPdf(pdfDokument).download(filnavn);
-    } catch (e) {
-        logger.error(e);
-    }
+    return { pdfDokument, filnavn };
 }
