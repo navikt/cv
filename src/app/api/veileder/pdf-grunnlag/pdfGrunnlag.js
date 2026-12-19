@@ -83,11 +83,11 @@ export function lagPdfGrunnlagHandler({
             if (!erObjekt(personalia)) return avvis(502, "mangler_pdf_grunnlag");
 
             const cvSvar = await hentFraCvApi("/v2/cv");
-            if (cvSvar.status === 404) return avvis(404, "mangler_pdf_grunnlag");
+            const manglerLagretCv = cvSvar.status === 404;
             if (cvSvar.status === 403) return avvis(403, "mangler_cv_tilgang");
-            if (!cvSvar.ok || !harForventetJson(cvSvar)) return avvis(502, "cv_oppslag_feilet");
+            if (!manglerLagretCv && (!cvSvar.ok || !harForventetJson(cvSvar))) return avvis(502, "cv_oppslag_feilet");
 
-            const cv = await cvSvar.json();
+            const cv = manglerLagretCv ? {} : await cvSvar.json();
             if (!erObjekt(cv)) return avvis(502, "mangler_pdf_grunnlag");
 
             registrerUtfall("ok");

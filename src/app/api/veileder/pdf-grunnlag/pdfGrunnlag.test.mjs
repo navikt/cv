@@ -157,10 +157,21 @@ test("avviser når vilkårene for oppfølging eller hjemmel ikke er oppfylt, ute
     }
 });
 
+test("bruker tom CV når personen ikke har en lagret CV", async () => {
+    const { hent, kall, utfall } = oppsett({ cvSvar: () => new globalThis.Response(null, { status: 404 }) });
+    const svar = await hent();
+
+    assert.equal(svar.status, 200);
+    assert.equal(svar.headers.get("cache-control"), "no-store");
+    assert.deepEqual(await svar.json(), { personalia: lagPerson(personA).personalia, cv: {} });
+    assert.equal(kall[1].headers.get("fnr"), personA);
+    assert.equal(kall[2].headers.get("fnr"), personA);
+    assert.deepEqual(utfall, ["ok"]);
+});
+
 test("sender aldri delresultat eller nedstrøms feilmelding ved feilet CV-oppslag", async () => {
     for (const [oppstrømsStatus, status] of [
         [403, 403],
-        [404, 404],
         [500, 502],
     ]) {
         const { hent } = oppsett({
