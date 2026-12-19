@@ -55,6 +55,12 @@ const metrics = {
         name: "cv_hent_arbeidsforhold_aareg",
         help: "Antall hentinger arbeids",
     }),
+
+    pdfGrunnlagCounter: new Counter({
+        name: "cv_pdf_grunnlag_total",
+        help: "Utfall av oppslag av PDF-grunnlag i veilederflaten",
+        labelNames: ["utfall"],
+    }),
 };
 
 export default metrics;
