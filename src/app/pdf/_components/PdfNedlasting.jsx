@@ -2,55 +2,57 @@
 
 import { usePerson } from "@/app/_common/hooks/swr/usePerson";
 import { useCv } from "@/app/_common/hooks/swr/useCv";
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { lastNedCvPdf } from "@/app/_common/utils/lastNedCvPdf";
-import { BodyShort, Heading, HStack, Loader, VStack } from "@navikt/ds-react";
-import { CheckmarkCircleIcon } from "@navikt/aksel-icons";
+import { BodyShort, Button, Heading, Loader, VStack } from "@navikt/ds-react";
 
 import styles from "@/app/page.module.css";
 
 export function PdfNedlasting() {
+    const router = useRouter();
     const { personalia, personLaster } = usePerson();
     const { cv, cvLaster } = useCv();
-    const [nedlastingLaster, setNedlastingLaster] = useState(false);
-    const [laster, setLaster] = useState(true);
-    const [feil, setFeil] = useState(false);
+    const [status, setStatus] = useState("klar");
+    const nedlastingStartet = useRef(false);
+    const lasterCv = personLaster || cvLaster;
 
-    useEffect(() => {
-        if (personLaster || cvLaster || !laster || nedlastingLaster) return;
-        if (!personalia || !cv) setFeil(true);
-        setLaster(false);
-    }, [personLaster, cvLaster, setLaster, setFeil, laster, personalia, cv, nedlastingLaster]);
+    const lastNed = async () => {
+        if (nedlastingStartet.current || lasterCv || !personalia || !cv) return;
 
-    useEffect(() => {
-        if (!personalia || !cv || personLaster || cvLaster) return;
-        setNedlastingLaster(true);
-        lastNedCvPdf(cv, personalia);
-        setNedlastingLaster(false);
-    }, [cv, cvLaster, personLaster, personalia, setNedlastingLaster]);
+        nedlastingStartet.current = true;
+        setStatus("laster_ned");
+        if (await lastNedCvPdf(cv, personalia)) {
+            router.replace("/pdf/nedlastet");
+            return;
+        }
+
+        nedlastingStartet.current = false;
+        setStatus("feil");
+    };
 
     const hentContent = () => {
-        if (laster) return <Loader size="3xlarge" />;
-        if (feil)
-            return (
-                <>
-                    <Heading size="large">Det har oppstått en feil under nedlasting av CV</Heading>
-                    <BodyShort>Vennligst prøv igjen senere</BodyShort>
-                </>
-            );
+        if (lasterCv) return <Loader size="3xlarge" aria-label="Laster CV" />;
+        if (!personalia || !cv)
+            return <BodyShort role="alert">Vi kunne ikke hente CV-en. Last inn siden på nytt.</BodyShort>;
+
         return (
             <>
-                <HStack gap="1">
-                    <Heading size="large">CVen er lastet ned</Heading>
-                    <CheckmarkCircleIcon fontSize="2.4rem" />
-                </HStack>
-                <BodyShort>Du kan nå lukke dette vinduet</BodyShort>
+                <Heading level="1" size="large">
+                    Last ned CV som PDF
+                </Heading>
+                <Button type="button" onClick={lastNed} loading={status === "laster_ned"}>
+                    Last ned CV
+                </Button>
+                {status === "feil" && (
+                    <BodyShort role="alert">Vi kunne ikke starte nedlastingen av CV-en. Prøv igjen.</BodyShort>
+                )}
             </>
         );
     };
 
     return (
-        <VStack align="center" className={[styles.mt16, styles.mb12]}>
+        <VStack align="center" gap="4" className={[styles.mt16, styles.mb12]}>
             {hentContent()}
         </VStack>
     );
