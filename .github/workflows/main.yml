@@ -21,7 +21,7 @@ jobs:
           - borger
           - veileder
           - demo
-    uses: navikt/pam-deploy/.github/workflows/build-deploy.yml@v9
+    uses: navikt/pam-deploy/.github/workflows/build-deploy.yml@v10
     with:
       working_directory: ${{ matrix.app }}
     secrets:
