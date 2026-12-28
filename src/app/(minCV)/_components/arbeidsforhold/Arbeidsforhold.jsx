@@ -7,7 +7,6 @@ import { CvSeksjonEnum, SeksjonsIdEnum } from "@/app/_common/enums/cvEnums";
 import { useHentArbeidsforhold } from "@/app/_common/hooks/swr/useHentArbeidsforhold";
 import { useCv } from "@/app/_common/hooks/swr/useCv";
 import { SeksjonSkeleton } from "@/app/_common/components/SeksjonSkeleton";
-import parse from "html-react-parser";
 import { HentArbeidsforholdSkeleton } from "@/app/(minCV)/_components/arbeidsforhold/HentArbeidsforholdSkeleton";
 import { useOppdaterCvSeksjonNoCache } from "@/app/_common/hooks/swr/useOppdaterCvSeksjonNoCache";
 import { useCvModal } from "@/app/_common/hooks/useCvModal";
@@ -127,10 +126,8 @@ export default function Arbeidsforhold() {
                                         </FormSummary.Answer>
                                         <FormSummary.Answer>
                                             <FormSummary.Label>Arbeidsoppgaver</FormSummary.Label>
-                                            <FormSummary.Value>
-                                                {(erfaring.description &&
-                                                    parse(erfaring.description.replace(/\n/g, "<br>"))) ||
-                                                    "Ikke utfylt"}
+                                            <FormSummary.Value className={styles.tekstMedLinjeskift}>
+                                                {erfaring.description || "Ikke utfylt"}
                                             </FormSummary.Value>
                                         </FormSummary.Answer>
                                     </FormSummary.Answers>

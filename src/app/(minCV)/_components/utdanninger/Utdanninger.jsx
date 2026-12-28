@@ -6,7 +6,6 @@ import { formatterDato } from "@/app/_common/utils/stringUtils";
 import { UtdanningModal } from "@/app/(minCV)/_components/utdanninger/UtdanningModal";
 import { useCv } from "@/app/_common/hooks/swr/useCv";
 import { SeksjonSkeleton } from "@/app/_common/components/SeksjonSkeleton";
-import parse from "html-react-parser";
 import { useCvModal } from "@/app/_common/hooks/useCvModal";
 import { useOppdaterCvSeksjonNoCache } from "@/app/_common/hooks/swr/useOppdaterCvSeksjonNoCache";
 import { useId } from "react";
@@ -81,8 +80,8 @@ export default function Utdanninger() {
                                             {utdanning.description && (
                                                 <FormSummary.Answer>
                                                     <FormSummary.Label>Beskrivelse</FormSummary.Label>
-                                                    <FormSummary.Value>
-                                                        {parse(utdanning.description.replace(/\n/g, "<br>"))}
+                                                    <FormSummary.Value className={styles.tekstMedLinjeskift}>
+                                                        {utdanning.description}
                                                     </FormSummary.Value>
                                                 </FormSummary.Answer>
                                             )}

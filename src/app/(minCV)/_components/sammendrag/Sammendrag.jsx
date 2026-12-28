@@ -4,7 +4,6 @@ import { PencilIcon, PlusIcon, TrashIcon } from "@navikt/aksel-icons";
 import { CvSeksjonEnum, SeksjonsIdEnum } from "@/app/_common/enums/cvEnums";
 import { useCv } from "@/app/_common/hooks/swr/useCv";
 import { SeksjonSkeleton } from "@/app/_common/components/SeksjonSkeleton";
-import parse from "html-react-parser";
 import { useOppdaterCvSeksjonNoCache } from "@/app/_common/hooks/swr/useOppdaterCvSeksjonNoCache";
 import { useCvModal } from "@/app/_common/hooks/useCvModal";
 import SammendragModal from "@/app/(minCV)/_components/sammendrag/SammendragModal";
@@ -62,7 +61,7 @@ export default function Sammendrag() {
                                 <BodyLong weight="semibold" className={styles.mb3}>
                                     Om meg
                                 </BodyLong>
-                                <BodyLong className={styles.mb6}>{parse(sammendrag.replace(/\n/g, "<br>"))}</BodyLong>
+                                <BodyLong className={[styles.mb6, styles.tekstMedLinjeskift]}>{sammendrag}</BodyLong>
                             </VStack>
                             <HStack justify="space-between">
                                 <Button

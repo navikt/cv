@@ -12,7 +12,6 @@ import {
 import { LastNedCv } from "@/app/(minCV)/_components/lastNedCv/LastNedCv";
 import { usePerson } from "@/app/_common/hooks/swr/usePerson";
 import { useCv } from "@/app/_common/hooks/swr/useCv";
-import parse from "html-react-parser";
 import { datosorterElementer, datosorterElementerMedEnDato } from "@/app/_common/utils/dateUtils";
 import { EuresKategoriEnum } from "@/app/_common/enums/EuresEnums";
 
@@ -148,7 +147,7 @@ export default function Forhandsvisning({ setVisHovedinnhold, kategorier = undef
                             <div />
                             <div className={styles.previewBoxRight}>
                                 <div>
-                                    <BodyLong>{parse(cv.sammendrag.replace(/\n/g, "<br>"))}</BodyLong>
+                                    <BodyLong className={styles.tekstMedLinjeskift}>{cv.sammendrag}</BodyLong>
                                 </div>
                             </div>
                         </div>
@@ -176,7 +175,9 @@ export default function Forhandsvisning({ setVisHovedinnhold, kategorier = undef
                                         {utdanning.institution && <BodyLong>{utdanning.institution}</BodyLong>}
                                         {utdanning.field && <BodyLong>{utdanning.field}</BodyLong>}
                                         {utdanning.description && (
-                                            <BodyLong>{parse(utdanning.description.replace(/\n/g, "<br>"))}</BodyLong>
+                                            <BodyLong className={styles.tekstMedLinjeskift}>
+                                                {utdanning.description}
+                                            </BodyLong>
                                         )}
                                     </dd>
                                 </>
@@ -223,8 +224,8 @@ export default function Forhandsvisning({ setVisHovedinnhold, kategorier = undef
                                                 {erfaring.location}
                                             </BodyLong>
                                             {erfaring.description && (
-                                                <BodyLong className={styles.mb3}>
-                                                    {parse(erfaring.description.replace(/\n/g, "<br>"))}
+                                                <BodyLong className={[styles.mb3, styles.tekstMedLinjeskift]}>
+                                                    {erfaring.description}
                                                 </BodyLong>
                                             )}
                                         </dd>
